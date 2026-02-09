@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const location = useLocation();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -54,7 +56,7 @@ export default function Navbar() {
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
-                            href={link.href}
+                            href={location.pathname === '/' ? link.href : `/${link.href}`}
                             className={`text-sm font-medium transition-colors hover:text-gray-300 ${scrolled ? "text-gray-800" : "text-white"
                                 }`}
                         >
@@ -66,8 +68,8 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`px-6 py-2 rounded-full font-semibold transition-all ${scrolled
-                                ? "bg-brand text-white hover:bg-brand-dark"
-                                : "bg-white text-brand hover:bg-gray-100"
+                            ? "bg-brand text-white hover:bg-brand-dark"
+                            : "bg-white text-brand hover:bg-gray-100"
                             }`}
                     >
                         Book Now
@@ -93,7 +95,7 @@ export default function Navbar() {
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
-                            href={link.href}
+                            href={location.pathname === '/' ? link.href : `/${link.href}`}
                             className="text-gray-800 font-medium hover:text-brand"
                             onClick={() => setIsOpen(false)}
                         >

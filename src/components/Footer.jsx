@@ -1,6 +1,8 @@
 import { Facebook, Instagram, Twitter, Phone, Mail, MapPin } from "lucide-react";
+import { useLocation } from "react-router-dom";
 
 export default function Footer() {
+    const location = useLocation();
     return (
         <footer className="bg-brand text-white pt-16 pb-8">
             <div className="container mx-auto px-4">
@@ -24,7 +26,7 @@ export default function Footer() {
                             {["Home", "About", "Rooms", "Offers", "Gallery", "Contact"].map((item) => (
                                 <a
                                     key={item}
-                                    href={`#${item.toLowerCase()}`}
+                                    href={location.pathname === '/' ? `#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}
                                     className="text-white/80 hover:text-white transition-colors"
                                 >
                                     {item}
